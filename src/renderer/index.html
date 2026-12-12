@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' https://cdn.modrinth.com https://media.forgecdn.net data:" />
+  <title>Star Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky"></canvas>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>✦ STAR<span>LAUNCHER</span></h1>
+      <div id="instances" class="instances"></div>
+      <button id="new-instance" class="btn ghost">+ 새 인스턴스</button>
+      <label class="user">
+        <span>닉네임 (오프라인)</span>
+        <input id="username" maxlength="16" spellcheck="false" />
+      </label>
+    </aside>
+
+    <main class="main">
+      <div id="empty" class="empty">왼쪽에서 인스턴스를 만들어 시작하세요.</div>
+      <section id="detail" class="detail hidden">
+        <header>
+          <div>
+            <h2 id="inst-name"></h2>
+            <p id="inst-meta" class="muted"></p>
+          </div>
+          <div class="actions">
+            <button id="play" class="btn primary">▶ 플레이</button>
+            <button id="stop" class="btn danger hidden">■ 중지</button>
+            <button id="recommended" class="btn ghost hidden">권장 버전으로 변경</button>
+            <button id="delete" class="btn danger">삭제</button>
+          </div>
+        </header>
+        <nav class="tabs">
+          <button class="tab active" data-tab="play">플레이</button>
+          <button class="tab" data-tab="mods">모드</button>
+        </nav>
+
+        <div id="tab-play" class="pane">
+          <div class="progress"><div id="bar"></div></div>
+          <p id="status" class="muted"></p>
+          <pre id="log" class="log"></pre>
+        </div>
+
+        <div id="tab-mods" class="pane hidden">
+          <div id="mods-nofabric" class="notice hidden">
+            <span>모드를 쓰려면 모드 로더를 설치하세요.</span>
+            <select id="loader-pick"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select>
+            <button id="enable-loader" class="btn primary">설치</button>
+          </div>
+          <p id="loader-error" class="error"></p>
+          <div id="mods-ui" class="mods-ui">
+            <form id="mod-form" class="search">
+              <select id="mod-source">
+                <option value="modrinth">Modrinth</option>
+                <option value="curseforge">CurseForge</option>
+              </select>
+              <input id="mod-q" placeholder="모드 검색 (비워두면 인기순)" spellcheck="false" />
+              <button class="btn primary">검색</button>
+            </form>
+            <form id="cf-key-form" class="search hidden">
+              <input id="cf-key" type="password" placeholder="CurseForge API 키 (console.curseforge.com에서 발급)" autocomplete="off" />
+              <button class="btn">키 저장</button>
+            </form>
+            <p id="mod-status" class="muted"></p>
+            <div class="mods-scroll">
+              <div id="mod-results" class="mod-list"></div>
+              <button id="mod-more" class="btn ghost hidden">더 보기</button>
+              <h4>설치된 모드</h4>
+              <button id="mod-update" class="btn ghost">모두 업데이트</button>
+              <div id="mod-installed" class="mod-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form method="dialog" id="create-form">
+      <h3>새 인스턴스</h3>
+      <label>이름<input id="f-name" required maxlength="40" /></label>
+      <label>마인크래프트 버전
+        <select id="f-version" required><option value="">불러오는 중…</option></select>
+      </label>
+      <label class="inline"><input type="checkbox" id="f-snap" /> 스냅샷 포함</label>
+      <label>모드 로더
+        <select id="f-loader"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="">없음 (바닐라)</option></select>
+      </label>
+      <label class="inline"><input type="checkbox" id="f-beta" /> 권장 버전이 없으면 베타/최신 빌드 사용 (Forge·NeoForge)</label>
+      <label>메모리 (MB)<input id="f-mem" type="number" min="512" step="256" value="2048" /></label>
+      <div class="row">
+        <button type="button" id="f-cancel" class="btn ghost">취소</button>
+        <button type="submit" class="btn primary">만들기</button>
+      </div>
+      <p id="f-error" class="error"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
